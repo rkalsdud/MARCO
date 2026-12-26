@@ -1,3 +1,4 @@
+<!-- 마지막 저장: 2026-12-26 15:20 KST · marco 12 · 12,629 B -->
 # MARCO
 
 Motor And Realtime Control Over CAN
@@ -92,8 +93,10 @@ LTO 없이는 인라인될 수 없다는 점에서 함수 호출 비용이 유�
 ## 저장소 구성
 
 ```
-Inc/         헤더 파일
-Src/         소스 코드
+Core/Inc/    헤더 파일
+Core/Src/    소스 코드
+Drivers/     ST HAL 드라이버, CMSIS
+cmake/       CMake 툴체인과 CubeMX 생성 설정
 others/      DBC 파일, 회로도 등
 보고서/       단계별 결과 보고서, 트러블슈팅 로그
 ```
