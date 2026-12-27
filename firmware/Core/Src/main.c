@@ -48,8 +48,6 @@
 /* USER CODE BEGIN PV */
 static uint16_t lastEncoderCount = 0; // TIM2 count at the previous MotorStatus frame
 
-TIM_HandleTypeDef htim3;
-ADC_HandleTypeDef hadc1;
 UART_HandleTypeDef huart2;
 
 /* USER CODE END PV */
@@ -67,55 +65,26 @@ static void MX_USART2_UART_Init(void);
 
 //  <------ phase 1------>
 
-void Motor_Forward(void){
-  HAL_GPIO_WritePin(STBY_GPIO_Port, STBY_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(AIN0_GPIO_Port, AIN0_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(AIN1_GPIO_Port, AIN1_Pin, GPIO_PIN_RESET);
-}
 
-void Motor_Backward(void){
-  HAL_GPIO_WritePin(STBY_GPIO_Port, STBY_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(AIN0_GPIO_Port, AIN0_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(AIN1_GPIO_Port, AIN1_Pin, GPIO_PIN_SET);
-}
-
-void Motor_Stop(void){
-  HAL_GPIO_WritePin(STBY_GPIO_Port, STBY_Pin, GPIO_PIN_RESET);
-}
-
+// One BSRR write changes all three pins at once, so no half-switched state reaches the driver.
 void Motor_Forward_Bare(void){
-  GPIOC->BSRR=(1<<2); // STBY high
-  GPIOC->BSRR=(1<<0); // AIN0 high
-  GPIOC->BSRR=(1<<(1+16)); // AIN1 low
+  GPIOC->BSRR = GPIO_BSRR_BS2 | GPIO_BSRR_BS0 | GPIO_BSRR_BR1; // STBY high, AIN0 high, AIN1 low
 }
 
 void Motor_Backward_Bare(void){
-  GPIOC->BSRR=(1<<2); // STBY high
-  GPIOC->BSRR=(1<<(0+16)); // AIN0 low
-  GPIOC->BSRR=(1<<1); // AIN1 high
+  GPIOC->BSRR = GPIO_BSRR_BS2 | GPIO_BSRR_BR0 | GPIO_BSRR_BS1; // STBY high, AIN0 low, AIN1 high
 }
 
 void Motor_Stop_Bare(void){
   GPIOC->BSRR=(1<<(2+16)); // STBY low
 }
 
-void Motor_SetSpeed(uint16_t duty){
-  if (duty>999) duty=999;
-  __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, duty);
-}
 
 void Motor_SetSpeed_Bare(uint16_t duty){
   if (duty>999) duty=999;
   TIM3->CCR1=duty;
 }
 
-uint16_t ADC_Read(void){
-  HAL_ADC_Start(&hadc1);
-  HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY);
-  uint16_t value = HAL_ADC_GetValue(&hadc1);
-  HAL_ADC_Stop(&hadc1);
-  return value;
-}
 
 uint16_t ADC_Read_Bare(void){
   ADC1->CR2 |=(1<<30); // SWSTART=1: start conversion
@@ -163,17 +132,7 @@ void ADC1_Init_Bare(void){
   ADC1->CR2 |=(1<<0); // ADON=1: enable ADC
 }
 
-void Encoder_TestPins_Init(void){
-    // PA4 (하양): GPIOA 클럭은 MX_GPIO_Init()이 이미 켜둠
-    GPIOA->MODER &= ~(0x3 << (4*2));  // Input 모드(00)
-    GPIOA->PUPDR &= ~(0x3 << (4*2));
-    GPIOA->PUPDR |=  (0x1 << (4*2)); // PULLUP
 
-    // PC4 (초록): GPIOC 클럭도 이미 켜져있음
-    GPIOC->MODER &= ~(0x3 << (4*2));
-    GPIOC->PUPDR &= ~(0x3 << (4*2));
-    GPIOC->PUPDR |=  (0x1 << (4*2)); // PULLUP
-}
 
 void Encoder_ExtClock_Init_Bare(void){
   GPIOA->MODER &= ~(0x3<<(0*2)); //PA0을 AF로 설정
@@ -186,7 +145,7 @@ void Encoder_ExtClock_Init_Bare(void){
 
   RCC->APB1ENR |= (1<<0); //TIM2 클럭 활성화
 
-  //TIM2 를 External Clock Mode 1 로 설정: CH1 엣지마다 CNT 증가
+  // External clock mode 1: CNT counts rising edges of TI1FP1 (CH1, PA0)
   TIM2->SMCR &=~(0x7<<4); 
   TIM2->SMCR |= (0x5<<4);
   TIM2->SMCR &= ~(0x7<<0); 
@@ -195,8 +154,7 @@ void Encoder_ExtClock_Init_Bare(void){
   TIM2->CCMR1 &=~(0x3<<0); 
   TIM2->CCMR1 |= (0x1<<0);
 
-  // TIM2->CCMR1 &= ~(0xF<<4); 
-  // TIM2->CCMR1 |= (0x3<<4);
+  // Input filter (IC1F) is left at 0; filter on/off is compared in Phase 3.7.
 
   TIM2->ARR=0xFFFF; //최대 카운트
   TIM2->CR1 |= (1<<0); //CEN=1; 카운터 시작
@@ -252,7 +210,7 @@ uint16_t ADC_ToDuty_Quantized(uint16_t adcValue) {// 양자화 기법으로 ADC_
     if (adcValue > 4095) adcValue = 4095;
     const uint32_t SCALE_Q16 = 15984;
     uint16_t duty = (uint16_t)(((uint32_t)adcValue * SCALE_Q16) >> 16);
-    if (duty > 999) duty = 999;  // ★ 양자화 오차로 인한 상한 초과 방어
+    if (duty > 999) duty = 999;  // not reached with the current factor (max result 998); guards a future factor change
     return duty;
 }
 
@@ -269,6 +227,48 @@ uint16_t ADC_MovingAverage(uint16_t newValue){//이동 평균 필터
     return (uint16_t)(sum / FILTER_SIZE);
 }
 
+
+#ifdef phase2
+// HAL counterparts, built only for the cycle comparison.
+TIM_HandleTypeDef htim3;
+ADC_HandleTypeDef hadc1;
+
+void Motor_Forward(void){
+  HAL_GPIO_WritePin(STBY_GPIO_Port, STBY_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(AIN0_GPIO_Port, AIN0_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(AIN1_GPIO_Port, AIN1_Pin, GPIO_PIN_RESET);
+}
+
+// Three separate writes, same work as the three HAL calls in Motor_Forward().
+void Motor_Forward_Bare3(void){
+  GPIOC->BSRR=(1<<2); // STBY high
+  GPIOC->BSRR=(1<<0); // AIN0 high
+  GPIOC->BSRR=(1<<(1+16)); // AIN1 low
+}
+
+void Motor_Backward(void){
+  HAL_GPIO_WritePin(STBY_GPIO_Port, STBY_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(AIN0_GPIO_Port, AIN0_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(AIN1_GPIO_Port, AIN1_Pin, GPIO_PIN_SET);
+}
+
+void Motor_Stop(void){
+  HAL_GPIO_WritePin(STBY_GPIO_Port, STBY_Pin, GPIO_PIN_RESET);
+}
+
+void Motor_SetSpeed(uint16_t duty){
+  if (duty>999) duty=999;
+  __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, duty);
+}
+
+uint16_t ADC_Read(void){
+  HAL_ADC_Start(&hadc1);
+  HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY);
+  uint16_t value = HAL_ADC_GetValue(&hadc1);
+  HAL_ADC_Stop(&hadc1);
+  return value;
+}
+#endif
 //  <-------phase 2------>
 
 //  <-------phase 3------>
@@ -281,7 +281,7 @@ void CAN1_Init_Bare(void) {
     GPIOB->AFR[1] |= ((0x9 << (0 * 4)) | (0x9 << (1 * 4))); // set [3:0] and [7:4] to 1001: AF9 (CAN1)
 
     GPIOB->PUPDR &= ~(0x3 << (8 * 2)); // clear [17:16] (no pull-up/pull-down)
-    GPIOB->PUPDR |= (0x1 << (8 * 2)); // set [19:18] to 01: pull-up for CAN1_RX
+    GPIOB->PUPDR |= (0x1 << (8 * 2)); // set [17:16] to 01: pull-up for CAN1_RX (PB8)
 
     RCC->APB1ENR |= (1 << 25); // CAN1 clk enable
 
@@ -396,11 +396,11 @@ int main(void)
   CAN1_Init_Bare();
   CAN2_Init_Bare();
   ADC1_Init_Bare();
-  Encoder_TestPins_Init();
   DWT_Init();
   Encoder_ExtClock_Init_Bare();
 
 #ifdef phase2 
+  htim3.Instance = TIM3; // __HAL_TIM_SET_COMPARE() only needs Instance; TIM3 is set up by TIM3_PWM_Init_Bare()
   ////    <------ HAL vs BareMetal ------>
   // GPIO
   uint32_t cycles_hal = 0, cycles_bare = 0;
@@ -413,7 +413,7 @@ int main(void)
   }
   for (int i = 0; i < 100; i++) {
       uint32_t s = DWT_GetCycles();
-      Motor_Forward_Bare();
+      Motor_Forward_Bare3();
       uint32_t e = DWT_GetCycles();
       cycles_bare += (e - s);
   }
@@ -486,7 +486,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
 #ifdef phase1
      uint16_t adcValue=ADC_Read_Bare();
-     int32_t targetPulses=((uint32_t)adcValue*2500)/4095; //0~2500 범위로 만듬
+     int32_t targetPulses=((uint32_t)adcValue*MAX_TARGET_PULSES)/4095; // 0 to MAX_TARGET_PULSES
 
      Motor_Forward_Bare();
 
@@ -508,7 +508,7 @@ int main(void)
     //제어 버스 송신
     if (CAN1->TSR & (1<<26)){//tx mailbox 0 empty
       if (counter%5 !=0){
-        uint8_t direction=DIR_FORWARD; // 임시적으로 정방향 고정
+        uint8_t direction=DIR_FORWARD; // fixed to forward until the real direction is wired in (Phase 3.7)
         uint16_t adcValue=ADC_Read_Bare();
         uint16_t targetDuty=ADC_ToDuty(adcValue);
 
@@ -538,7 +538,7 @@ int main(void)
         CAN2->sTxMailBox[0].TIR |= (1<<0);
      } 
      else { 
-        CAN2->sTxMailBox[0].TIR  = (ID_MONITOR_HEARTBEAT<<21); // CAN1의 0x123과 다른 ID로 구분
+        CAN2->sTxMailBox[0].TIR  = (ID_MONITOR_HEARTBEAT<<21); 
         CAN2->sTxMailBox[0].TDTR = 1;
         CAN2->sTxMailBox[0].TDLR = (uint8_t)counter;
         CAN2->sTxMailBox[0].TIR |= (1<<0);
@@ -599,7 +599,7 @@ void SystemClock_Config(void)
 }
 
 /**
-  * @brief ADC1 Initialization Function
+  * @brief USART2 Initialization Function
   * @param None
   * @retval None
   */

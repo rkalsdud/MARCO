@@ -93,7 +93,7 @@ void Motor_SetSpeed_Bare(uint16_t duty);
 
 /* USER CODE BEGIN Private defines */
 
-#define CAN_DATA_LEN 8
+
 //제어 버스
 #define ID_EMERGENCY_STOP 0x100
 #define ID_MOTOR_COMMAND 0x101
@@ -108,6 +108,11 @@ void Motor_SetSpeed_Bare(uint16_t duty);
 #define DIR_STOP     0
 #define DIR_FORWARD  1
 #define DIR_REVERSE  2
+
+// Top of the speed target range, in encoder pulses per second.
+// Measured open loop without load at 6 V: 320 at duty 803, 410-415 at duty 998 (2026-12-27).
+#define MAX_TARGET_PULSES 320
+
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

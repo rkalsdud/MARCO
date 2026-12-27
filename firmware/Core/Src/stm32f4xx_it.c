@@ -55,12 +55,10 @@
 /* USER CODE END 0 */
 
 /* External variables --------------------------------------------------------*/
-extern CAN_HandleTypeDef hcan1;
+
 /* USER CODE BEGIN EV */
 
-extern volatile uint8_t g_rxFlag;
-extern volatile uint8_t g_matchResult;
-extern volatile uint8_t g_txData[];
+
 
 /* USER CODE END EV */
 
@@ -202,6 +200,8 @@ void SysTick_Handler(void)
 /* please refer to the startup file (startup_stm32f4xx.s).                    */
 /******************************************************************************/
 
+/* USER CODE BEGIN 1 */
+
 /**
   * @brief This function handles CAN1 RX0 interrupt.
   */
@@ -233,15 +233,15 @@ void CAN1_RX0_IRQHandler(void)
       uint8_t busState =  (data0 >> 16) & 0xFF;
       printf("DiagStatus: TEC=%d, REC=%d, state=%d\r\n", tec, rec, busState);
     }
-
+    
     if (!IS_BUS_B_ID(rxId) && (CAN2->TSR & (1<<26))){ //버스 B 소속이 아닌 것만 CAN2로 전달 (루프 방지)
-      CAN2->sTxMailBox[0].TIR  = (rxId<<21); // CAN1 소속 ID로 고정
+      CAN2->sTxMailBox[0].TIR  = (rxId<<21);  //keep the received ID when forwarding
       CAN2->sTxMailBox[0].TDTR = dlc;
       CAN2->sTxMailBox[0].TDLR = data0;
       CAN2->sTxMailBox[0].TDHR = data1;
       CAN2->sTxMailBox[0].TIR |= (1<<0);
     }
-    CAN1->RF0R |= (1<<5);
+    CAN1->RF0R = CAN_RF0R_RFOM0; // plain write: |= would also clear FULL0 and FOVR0
   }
 }
 
@@ -257,7 +257,6 @@ void CAN2_RX0_IRQHandler(void)
       uint8_t direction = data0 & 0xFF;
       uint16_t targetDuty = (data0 >> 8) & 0xFFFF;
       printf("MotorCommand: dir=%d duty=%d\r\n", direction, targetDuty);
-      //phase 3.5에서 확장
       switch(direction){
         case DIR_FORWARD:
           Motor_Forward_Bare();
@@ -283,16 +282,10 @@ void CAN2_RX0_IRQHandler(void)
       CAN1->sTxMailBox[0].TDHR = data1;
       CAN1->sTxMailBox[0].TIR |= (1<<0);
     }
-    CAN2->RF0R |= (1<<5);
+    CAN2->RF0R = CAN_RF0R_RFOM0; // plain write: |= would also clear FULL0 and FOVR0
   }
-
-  /* USER CODE END CAN1_RX0_IRQn 0 */
-  
-  /* USER CODE BEGIN CAN1_RX0_IRQn 1 */
-
-  /* USER CODE END CAN1_RX0_IRQn 1 */
 }
 
-/* USER CODE BEGIN 1 */
+
 
 /* USER CODE END 1 */
