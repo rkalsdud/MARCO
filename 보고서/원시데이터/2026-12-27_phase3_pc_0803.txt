@@ -1,0 +1,86 @@
+---- Opened the serial port COM5 ----
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 1
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 2
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 3
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 4
+ControlHeartbeat: 5
+MonitorHeartBeat: 5
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 6
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 7
+MotorCommand: dir=1 duty=3
+MonitorHeartBeat: 8
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 9
+ControlHeartbeat: 10
+MonitorHeartBeat: 10
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 11
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 12
+MotorCommand: dir=1 duty=145
+MonitorHeartBeat: 13
+MotorCommand: dir=1 duty=501
+MonitorHeartBeat: 14
+ControlHeartbeat: 15
+MonitorHeartBeat: 15
+MotorCommand: dir=1 duty=506
+MonitorHeartBeat: 16
+MotorCommand: dir=1 duty=506
+MonitorHeartBeat: 17
+MotorCommand: dir=1 duty=505
+MonitorHeartBeat: 18
+MotorCommand: dir=1 duty=505
+MonitorHeartBeat: 19
+ControlHeartbeat: 20
+MonitorHeartBeat: 20
+MotorCommand: dir=1 duty=504
+MonitorHeartBeat: 21
+MotorCommand: dir=1 duty=504
+MonitorHeartBeat: 22
+MotorCommand: dir=1 duty=505
+MonitorHeartBeat: 23
+MotorCommand: dir=1 duty=505
+MonitorHeartBeat: 24
+ControlHeartbeat: 25
+MonitorHeartBeat: 25
+MotorCommand: dir=1 duty=505
+MonitorHeartBeat: 26
+MotorCommand: dir=1 duty=513
+MonitorHeartBeat: 27
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 28
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 29
+ControlHeartbeat: 30
+MonitorHeartBeat: 30
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 31
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 32
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 33
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 34
+ControlHeartbeat: 35
+MonitorHeartBeat: 35
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 36
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 37
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 38
+MotorCommand: dir=1 duty=740
+MonitorHeartBeat: 39
+ControlHeartbeat: 40
+MonitorHeartBeat: 40
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 41
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 42
+---- Closed the serial port COM5 ----

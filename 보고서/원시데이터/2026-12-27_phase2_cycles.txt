@@ -1,0 +1,22 @@
+--- Opened the serial port COM5 ----
+HAL avg: 48 cycles
+Bare avg: 14 cycles
+PWM HAL avg: 4 cycles
+PWM Bare avg: 5 cycles
+Div avg: 15 cycles
+Quant avg: 9 cycles
+Max error: 1
+HAL avg: 48 cycles
+Bare avg: 14 cycles
+PWM HAL avg: 4 cycles
+PWM Bare avg: 5 cycles
+Div avg: 15 cycles
+Quant avg: 9 cycles
+Max error: 1
+HAL avg: 48 cycles
+Bare avg: 14 cycles
+PWM HAL avg: 4 cycles
+PWM Bare avg: 5 cycles
+Div avg: 15 cycles
+Quant avg: 9 cycles
+Max error: 1

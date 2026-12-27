@@ -1,0 +1,37 @@
+# open loop, IC1F=0xF, encoder white=3.3V yellow=GND green=PA0
+## minimum
+duty=3 measured=0 cnt=0 target=9
+duty=4 measured=0 cnt=0 target=12
+duty=5 measured=0 cnt=0 target=12
+duty=4 measured=0 cnt=0 target=12
+## 1/4
+duty=280 measured=80 cnt=238 target=701
+duty=280 measured=80 cnt=334 target=702
+duty=280 measured=80 cnt=430 target=702
+duty=280 measured=80 cnt=526 target=702
+duty=281 measured=80 cnt=623 target=703
+## 1/2
+duty=502 measured=175 cnt=507 target=1257
+duty=502 measured=170 cnt=711 target=1258
+duty=501 measured=170 cnt=916 target=1255
+duty=501 measured=170 cnt=1120 target=1255
+duty=502 measured=170 cnt=1324 target=1256
+duty=502 measured=170 cnt=1528 target=1257
+## 3/4
+duty=804 measured=320 cnt=743 target=2014
+duty=805 measured=320 cnt=1124 target=2014
+duty=803 measured=320 cnt=1506 target=2010
+duty=803 measured=320 cnt=1888 target=2010
+duty=803 measured=320 cnt=2270 target=2011
+duty=803 measured=320 cnt=2652 target=2011
+duty=804 measured=320 cnt=3035 target=2012
+duty=803 measured=320 cnt=3418 target=2011
+## maximum
+duty=998 measured=410 cnt=551 target=2499
+duty=998 measured=415 cnt=1045 target=2499
+duty=998 measured=410 cnt=1539 target=2499
+duty=998 measured=415 cnt=2036 target=2499
+duty=998 measured=410 cnt=2533 target=2499
+duty=998 measured=415 cnt=3031 target=2499
+duty=998 measured=415 cnt=3527 target=2499
+duty=998 measured=415 cnt=4024 target=2499

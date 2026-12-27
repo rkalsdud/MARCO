@@ -46,6 +46,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+static uint16_t lastEncoderCount = 0; // TIM2 count at the previous MotorStatus frame
 
 TIM_HandleTypeDef htim3;
 ADC_HandleTypeDef hadc1;
