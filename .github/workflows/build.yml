@@ -1,0 +1,85 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Same GCC (14.3.1) as the local STM32 toolchain bundle, official Arm release.
+  TOOLCHAIN: arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi
+  TOOLCHAIN_URL: https://developer.arm.com/-/media/Files/downloads/gnu/14.3.rel1/binrel
+
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [phase1, phase2, phase3]
+    defaults:
+      run:
+        shell: bash
+        working-directory: firmware
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache toolchain
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/toolchain
+          key: ${{ env.TOOLCHAIN }}
+
+      - name: Install toolchain
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -O "$TOOLCHAIN_URL/$TOOLCHAIN.tar.xz"
+          curl -fsSL --retry 3 -O "$TOOLCHAIN_URL/$TOOLCHAIN.tar.xz.sha256asc"
+          sha256sum -c "$TOOLCHAIN.tar.xz.sha256asc"
+          mkdir -p ~/toolchain
+          tar -xf "$TOOLCHAIN.tar.xz" -C ~/toolchain --strip-components=1
+
+      - name: Check tools
+        run: |
+          echo "$HOME/toolchain/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/toolchain/bin:$PATH"
+          test "$(arm-none-eabi-gcc -dumpfullversion)" = 14.3.1
+          command -v ninja || { sudo apt-get update -q && sudo apt-get install -yq ninja-build; }
+          cmake --version | head -1
+
+      - name: Select ${{ matrix.phase }}
+        run: |
+          # main.c selects the phase with "#define phaseN"; enable exactly one.
+          sed -i -E 's@^(//)?#define (phase[123])@//#define \2@' Core/Src/main.c
+          sed -i -E 's@^//#define ${{ matrix.phase }}@#define ${{ matrix.phase }}@' Core/Src/main.c
+          test "$(grep -cE '^#define phase[123]' Core/Src/main.c)" = 1
+          grep -qE '^#define ${{ matrix.phase }}' Core/Src/main.c
+
+      - name: Build
+        env:
+          CFLAGS: -Wextra
+        run: |
+          set -o pipefail
+          cmake --preset Release
+          cmake --build --preset Release 2>&1 | tee build.log
+
+      - name: Record size and warnings
+        run: |
+          elf=build/Release/stm32-embedded-control.elf
+          arm-none-eabi-size "$elf" | tee size.txt
+          read -r text data bss _ < <(tail -1 size.txt)
+          own=$(grep -E 'warning:' build.log | grep -c 'Core/' || true)
+          all=$(grep -c 'warning:' build.log || true)
+          {
+            echo "### ${{ matrix.phase }}"
+            echo "| text | data | bss | Flash (text+data) | RAM (data+bss) | warnings in Core/ | all warnings |"
+            echo "|---|---|---|---|---|---|---|"
+            echo "| $text | $data | $bss | $((text+data)) | $((data+bss)) | $own | $all |"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
