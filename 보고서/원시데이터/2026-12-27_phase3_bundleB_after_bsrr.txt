@@ -1,0 +1,124 @@
+---- Opened the serial port COM5 ----
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 1
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 3
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 5
+MonitorHeartBeat: 5
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 7
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 9
+ControlHeartbeat: 10
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 11
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 13
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 15
+MonitorHeartBeat: 15
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 17
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=219
+MonitorHeartBeat: 19
+ControlHeartbeat: 20
+MotorStatus: dir=1, duty=37, err=0
+MotorCommand: dir=1 duty=494
+MonitorHeartBeat: 21
+MotorCommand: dir=1 duty=508
+MotorStatus: dir=1, duty=203, err=0
+MotorCommand: dir=1 duty=507
+MonitorHeartBeat: 23
+MotorCommand: dir=1 duty=507
+MotorStatus: dir=1, duty=345, err=0
+ControlHeartbeat: 25
+MonitorHeartBeat: 25
+MotorCommand: dir=1 duty=507
+MotorStatus: dir=1, duty=346, err=0
+MotorCommand: dir=1 duty=508
+MonitorHeartBeat: 27
+MotorCommand: dir=1 duty=508
+MotorStatus: dir=1, duty=347, err=0
+MotorCommand: dir=1 duty=507
+MonitorHeartBeat: 29
+ControlHeartbeat: 30
+MotorStatus: dir=1, duty=348, err=0
+MotorCommand: dir=1 duty=507
+MonitorHeartBeat: 31
+MotorCommand: dir=1 duty=507
+MotorStatus: dir=1, duty=349, err=0
+MotorCommand: dir=1 duty=507
+MonitorHeartBeat: 33
+MotorCommand: dir=1 duty=507
+MotorStatus: dir=1, duty=347, err=0
+ControlHeartbeat: 35
+MonitorHeartBeat: 35
+MotorCommand: dir=1 duty=507
+MotorStatus: dir=1, duty=350, err=0
+MotorCommand: dir=1 duty=507
+MonitorHeartBeat: 37
+MotorCommand: dir=1 duty=507
+MotorStatus: dir=1, duty=348, err=0
+MotorCommand: dir=1 duty=507
+MonitorHeartBeat: 39
+ControlHeartbeat: 40
+MotorStatus: dir=1, duty=349, err=0
+MotorCommand: dir=1 duty=507
+MonitorHeartBeat: 41
+MotorCommand: dir=1 duty=507
+MotorStatus: dir=1, duty=349, err=0
+MotorCommand: dir=1 duty=509
+MonitorHeartBeat: 43
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=345, err=0
+ControlHeartbeat: 45
+MonitorHeartBeat: 45
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=806, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 47
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=823, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 49
+ControlHeartbeat: 50
+MotorStatus: dir=1, duty=824, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 51
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=825, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 53
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=825, err=0
+ControlHeartbeat: 55
+MonitorHeartBeat: 55
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=828, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 57
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=833, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 59
+ControlHeartbeat: 60
+MotorStatus: dir=1, duty=826, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 61
+---- Closed the serial port COM5 ----
