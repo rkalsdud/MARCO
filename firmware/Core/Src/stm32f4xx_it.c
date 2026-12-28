@@ -202,6 +202,11 @@ void SysTick_Handler(void)
 
 /* USER CODE BEGIN 1 */
 
+volatile uint32_t can1RxCount = 0;
+volatile uint32_t can2RxCount = 0;
+volatile uint32_t can1To2FwdCount = 0;
+volatile uint32_t can2To1FwdCount = 0;
+
 /**
   * @brief This function handles CAN1 RX0 interrupt.
   */
@@ -209,6 +214,7 @@ void SysTick_Handler(void)
 void CAN1_RX0_IRQHandler(void)
 {
   if (CAN1->RF0R & 0x3){
+    can1RxCount++;
     uint32_t rxId = (CAN1->sFIFOMailBox[0].RIR >> 21) & 0x7FF;
     uint32_t data0 = CAN1->sFIFOMailBox[0].RDLR;
     uint32_t data1 = CAN1->sFIFOMailBox[0].RDHR;
@@ -235,6 +241,7 @@ void CAN1_RX0_IRQHandler(void)
     }
     
     if (!IS_BUS_B_ID(rxId)){ //버스 B 소속이 아닌 것만 CAN2로 전달 (루프 방지)
+      can1To2FwdCount++; // branch entries; a frame dropped by Can_Send() is counted there too
       Can_Send(CAN2, rxId, dlc, data0, data1); //keep the received ID when forwarding
     }
     CAN1->RF0R = CAN_RF0R_RFOM0; // plain write: |= would also clear FULL0 and FOVR0
@@ -244,6 +251,7 @@ void CAN1_RX0_IRQHandler(void)
 void CAN2_RX0_IRQHandler(void)
 {
   if (CAN2->RF0R & 0x3){
+    can2RxCount++;
     uint32_t rxId = (CAN2->sFIFOMailBox[0].RIR >> 21) & 0x7FF;
     uint32_t data0 = CAN2->sFIFOMailBox[0].RDLR;
     uint32_t data1 = CAN2->sFIFOMailBox[0].RDHR;
@@ -272,6 +280,7 @@ void CAN2_RX0_IRQHandler(void)
     else if (rxId==ID_CONTROL_HEARTBEAT) printf("ControlHeartbeat: %d\r\n", data0 & 0xFF);
 
     if (!IS_BUS_A_ID(rxId)){
+      can2To1FwdCount++;
       Can_Send(CAN1, rxId, CAN2->sFIFOMailBox[0].RDTR & 0xF, data0, data1);
     }
     CAN2->RF0R = CAN_RF0R_RFOM0; // plain write: |= would also clear FULL0 and FOVR0

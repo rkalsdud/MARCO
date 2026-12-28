@@ -69,6 +69,12 @@ void Motor_SetSpeed_Bare(uint16_t duty);
 
 uint8_t Can_Send(CAN_TypeDef *can, uint32_t id, uint32_t dlc, uint32_t dataLow, uint32_t dataHigh);
 
+// Frames received per controller and entries into the two gateway forwarding branches, since reset.
+extern volatile uint32_t can1RxCount;
+extern volatile uint32_t can2RxCount;
+extern volatile uint32_t can1To2FwdCount;
+extern volatile uint32_t can2To1FwdCount;
+
 // Bus-off entries since reset, counted in CANx_SCE_IRQHandler().
 extern volatile uint32_t can1BusOffCount;
 extern volatile uint32_t can2BusOffCount;

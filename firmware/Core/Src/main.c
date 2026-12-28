@@ -32,6 +32,8 @@
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 
+#define GATEWAY_REPORT_PERIOD 60 // main loop passes, about one minute
+
 //#define phase1
 //#define phase2
 #define phase3
@@ -594,6 +596,9 @@ int main(void)
     if (CAN1->MSR & CAN_MSR_INAK) printf("CAN1 not on bus: %d\r\n", counter);
     if (CAN2->MSR & CAN_MSR_INAK) printf("CAN2 not on bus: %d\r\n", counter);
     Can_ReportErrors();
+    if (counter % GATEWAY_REPORT_PERIOD == 0)
+      printf("Gateway %d: CAN1 rx=%lu fwd=%lu, CAN2 rx=%lu fwd=%lu\r\n", counter,
+             can1RxCount, can1To2FwdCount, can2RxCount, can2To1FwdCount);
     //제어 버스 송신
     if (counter%5 !=0){
       uint8_t direction=DIR_FORWARD; // fixed to forward until the real direction is wired in (Phase 3.7)
