@@ -287,5 +287,24 @@ void CAN2_RX0_IRQHandler(void)
 }
 
 
+volatile uint32_t can1BusOffCount = 0;
+volatile uint32_t can2BusOffCount = 0;
+
+// CAN error interrupts. Only bus-off is enabled in IER (BOFIE), so ERRI means one bus-off entry.
+void CAN1_SCE_IRQHandler(void)
+{
+  if (CAN1->MSR & CAN_MSR_ERRI){
+    CAN1->MSR = CAN_MSR_ERRI; // write 1 to clear
+    can1BusOffCount++;
+  }
+}
+
+void CAN2_SCE_IRQHandler(void)
+{
+  if (CAN2->MSR & CAN_MSR_ERRI){
+    CAN2->MSR = CAN_MSR_ERRI; // write 1 to clear
+    can2BusOffCount++;
+  }
+}
 
 /* USER CODE END 1 */
