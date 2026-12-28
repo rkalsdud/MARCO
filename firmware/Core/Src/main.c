@@ -86,10 +86,18 @@ void Motor_SetSpeed_Bare(uint16_t duty){
 }
 
 
-uint16_t ADC_Read_Bare(void){
+#define ADC_EOC_TIMEOUT_MS 1U   // one conversion takes under 1 us at 21 MHz
+
+// Returns 1 and stores the 12-bit result, or 0 when EOC does not arrive in time (*value is untouched).
+// Uses HAL_GetTick(): call it from the main loop, not from an ISR.
+uint8_t ADC_Read_Bare(uint16_t *value){
   ADC1->CR2 |=(1<<30); // SWSTART=1: start conversion
-  while (!(ADC1->SR & (1<<1))); // wait for EOC=1
-  return (uint16_t)(ADC1->DR & 0xFFF); // read 12-bit value
+  uint32_t start = HAL_GetTick();
+  while (!(ADC1->SR & (1<<1))){ // wait for EOC=1
+    if (HAL_GetTick() - start > ADC_EOC_TIMEOUT_MS) return 0;
+  }
+  *value = (uint16_t)(ADC1->DR & 0xFFF); // read 12-bit value
+  return 1;
 }
 
 uint16_t ADC_ToDuty(uint16_t adcValue){
@@ -275,7 +283,22 @@ uint16_t ADC_Read(void){
 
 //  <-------phase 3------>
 
-void CAN1_Init_Bare(void) {
+#define CAN_MODE_TIMEOUT_MS 10U  // joining needs 11 recessive bits, 22 us at 500 kbps
+
+#define CAN_INIT_OK          0U
+#define CAN_INIT_NO_INITMODE 1U  // not configured: init mode was never entered
+#define CAN_INIT_NOT_ON_BUS  2U  // configured; the hardware joins by itself once the bus is idle
+
+// Waits until INAK equals level (0 or 1). Returns 1 on success, 0 on timeout.
+static uint8_t CAN_WaitInak(CAN_TypeDef *can, uint32_t level) {
+    uint32_t start = HAL_GetTick();
+    while ((can->MSR & CAN_MSR_INAK) != level) {
+        if (HAL_GetTick() - start > CAN_MODE_TIMEOUT_MS) return 0;
+    }
+    return 1;
+}
+
+uint8_t CAN1_Init_Bare(void) {
     GPIOB->MODER &= ~((0x3 << (8 * 2)) | (0x3 << (9 * 2))); // clear [17:16] and [19:18]
     GPIOB->MODER |= ((0x2 << (8 * 2)) | (0x2 << (9 * 2))); // set [17:16] and [19:18] to 10: alternate function
 
@@ -289,7 +312,7 @@ void CAN1_Init_Bare(void) {
 
     CAN1->MCR |= (1 << 0); // INRQ=1: init mode
     CAN1->MCR &= ~(1 << 1); // sleep mode disable
-    while (!(CAN1->MSR & (1 << 0))); // wait for INAK=1
+    if (!CAN_WaitInak(CAN1, 1)) return CAN_INIT_NO_INITMODE;
 
     CAN1->BTR = (0 << 30)   // LBKM=Normal mode
         | (0 << 24)   // SJW=1TQ
@@ -298,6 +321,7 @@ void CAN1_Init_Bare(void) {
         | (5 << 0);   // BRP=6
 
     CAN1->MCR &= ~(1 << 4); //NART=0: AutoRetransmission enable
+    CAN1->MCR |= CAN_MCR_ABOM; // leave bus-off by hardware after 128 x 11 recessive bits
 
     CAN1->FMR |= (1 << 0); //FINIT=1: filter init mode
     CAN1->FA1R &= ~(1 << 0); // deactivate filter 0
@@ -308,14 +332,19 @@ void CAN1_Init_Bare(void) {
     CAN1->FMR &= ~(1 << 0); //FINIT=0: filter active
 
     CAN1->MCR &= ~(1 << 0); // INRQ=0: normal mode
-    while (CAN1->MSR & (1 << 0)); // wait for INAK=0
+    uint8_t onBus = CAN_WaitInak(CAN1, 0);
 
     CAN1->IER |= (1 << 1); // enable FIFO0 message pending interrupt
     NVIC_EnableIRQ(CAN1_RX0_IRQn); // enable CAN1 RX0 interrupt in NVIC
     NVIC_SetPriority(CAN1_RX0_IRQn, 0); // set priority to 0
+
+    CAN1->IER |= CAN_IER_ERRIE | CAN_IER_BOFIE; // error interrupt on bus-off only
+    NVIC_SetPriority(CAN1_SCE_IRQn, 0);
+    NVIC_EnableIRQ(CAN1_SCE_IRQn);
+    return onBus ? CAN_INIT_OK : CAN_INIT_NOT_ON_BUS;
 }
 
-void CAN2_Init_Bare(void) {
+uint8_t CAN2_Init_Bare(void) {
     GPIOB->MODER &= ~((0x3 << (5 * 2) | (0x3 << (6 * 2)))); // clear [11:10] and [13:12]
     GPIOB->MODER |= ((0x2 << 5 * 2) | (0x2 << (6 * 2))); // set [11:10] and [13:12] to 10: alternate function
 
@@ -330,7 +359,7 @@ void CAN2_Init_Bare(void) {
 
     CAN2->MCR |= (1 << 0); // INRQ=1: init mode
     CAN2->MCR &= ~(1 << 1); // sleep mode disable
-    while (!(CAN2->MSR & (1 << 0))); // wait for INAK=1
+    if (!CAN_WaitInak(CAN2, 1)) return CAN_INIT_NO_INITMODE;
 
     CAN2->BTR = (0 << 30)   // LBKM: normal mode
         | (0 << 24)   // SJW=1TQ
@@ -339,6 +368,7 @@ void CAN2_Init_Bare(void) {
         | (5 << 0);   // BRP=6
 
     CAN2->MCR &= ~(1 << 4); //NART=0: AutoRetransmission enable
+    CAN2->MCR |= CAN_MCR_ABOM; // leave bus-off by hardware after 128 x 11 recessive bits
 
     CAN1->FMR |= (1 << 0); //FINIT=1: filter init mode
     CAN1->FMR &= ~(0x3F << 8); // clear CANSB (CAN start bank)
@@ -351,11 +381,26 @@ void CAN2_Init_Bare(void) {
     CAN1->FMR &= ~(1 << 0); //FINIT=0: filter active
 
     CAN2->MCR &= ~(1 << 0); // INRQ=0: normal mode
-    while (CAN2->MSR & (1 << 0)); // wait for INAK=0
+    uint8_t onBus = CAN_WaitInak(CAN2, 0);
 
     CAN2->IER |= (1 << 1); // enable FIFO0 message pending interrupt
     NVIC_EnableIRQ(CAN2_RX0_IRQn); // enable CAN2 RX0 interrupt in NVIC
     NVIC_SetPriority(CAN2_RX0_IRQn, 0); // set priority to 0
+
+    CAN2->IER |= CAN_IER_ERRIE | CAN_IER_BOFIE; // error interrupt on bus-off only
+    NVIC_SetPriority(CAN2_SCE_IRQn, 0);
+    NVIC_EnableIRQ(CAN2_SCE_IRQn);
+    return onBus ? CAN_INIT_OK : CAN_INIT_NOT_ON_BUS;
+}
+
+// Prints the bus-off counts when they changed since the last call.
+void Can_ReportBusOff(void) {
+    static uint32_t last1 = 0, last2 = 0;
+    uint32_t now1 = can1BusOffCount, now2 = can2BusOffCount;
+    if (now1 != last1) printf("CAN1 bus-off total: %lu\r\n", now1);
+    if (now2 != last2) printf("CAN2 bus-off total: %lu\r\n", now2);
+    last1 = now1;
+    last2 = now2;
 }
 
 //  <-------phase 3------>
@@ -395,8 +440,10 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   TIM3_PWM_Init_Bare();
-  CAN1_Init_Bare();
-  CAN2_Init_Bare();
+  uint8_t can1Init = CAN1_Init_Bare();
+  uint8_t can2Init = CAN2_Init_Bare();
+  if (can1Init != CAN_INIT_OK) printf("CAN1 init failed: %u\r\n", can1Init);
+  if (can2Init != CAN_INIT_OK) printf("CAN2 init failed: %u\r\n", can2Init);
   ADC1_Init_Bare();
   DWT_Init();
   Encoder_ExtClock_Init_Bare();
@@ -487,7 +534,8 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 #ifdef phase1
-     uint16_t adcValue=ADC_Read_Bare();
+     uint16_t adcValue=0; // stays 0 on an ADC timeout, so the target is 0
+     if (!ADC_Read_Bare(&adcValue)) printf("ADC timeout\r\n");
      int32_t targetPulses=((uint32_t)adcValue*MAX_TARGET_PULSES)/4095; // 0 to MAX_TARGET_PULSES
 
      Motor_Forward_Bare();
@@ -507,17 +555,25 @@ int main(void)
 #ifdef phase3
     static int counter=0;
     counter++;
+    if (CAN1->MSR & CAN_MSR_INAK) printf("CAN1 not on bus: %d\r\n", counter);
+    if (CAN2->MSR & CAN_MSR_INAK) printf("CAN2 not on bus: %d\r\n", counter);
+    Can_ReportBusOff();
     //제어 버스 송신
     if (CAN1->TSR & (1<<26)){//tx mailbox 0 empty
       if (counter%5 !=0){
         uint8_t direction=DIR_FORWARD; // fixed to forward until the real direction is wired in (Phase 3.7)
-        uint16_t adcValue=ADC_Read_Bare();
-        uint16_t targetDuty=ADC_ToDuty(adcValue);
+        uint16_t adcValue;
+        if (ADC_Read_Bare(&adcValue)){
+          uint16_t targetDuty=ADC_ToDuty(adcValue);
 
-        CAN1->sTxMailBox[0].TIR=(ID_MOTOR_COMMAND<<21);
-        CAN1->sTxMailBox[0].TDTR=3; //DLC=3
-        CAN1->sTxMailBox[0].TDLR=direction|((uint32_t)targetDuty<<8);
-        CAN1->sTxMailBox[0].TIR|=(1<<0); //transmission
+          CAN1->sTxMailBox[0].TIR=(ID_MOTOR_COMMAND<<21);
+          CAN1->sTxMailBox[0].TDTR=3; //DLC=3
+          CAN1->sTxMailBox[0].TDLR=direction|((uint32_t)targetDuty<<8);
+          CAN1->sTxMailBox[0].TIR|=(1<<0); //transmission
+        }
+        else{
+          printf("ADC timeout, no MotorCommand: %d\r\n", counter);
+        }
       }
       else{
         CAN1->sTxMailBox[0].TIR=(ID_CONTROL_HEARTBEAT<<21);

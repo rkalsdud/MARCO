@@ -1,0 +1,33 @@
+  - Opened the serial port COM5 ----
+CAN1 not on bus: 26
+CAN1 not on bus: 27
+CAN1 init failed: 2
+CAN1 not on bus: 1
+CAN1 not on bus: 2
+CAN1 not on bus: 3
+CAN1 not on bus: 4
+CAN1 not on bus: 5
+CAN1 not on bus: 6
+CAN1 not on bus: 7
+CAN1 not on bus: 8
+CAN1 not on bus: 9
+CAN1 not on bus: 10
+CAN1 not on bus: 11
+CAN1 not on bus: 12
+CAN1 not on bus: 13
+CAN1 not on bus: 14
+CAN1 not on bus: 15
+CAN1 not on bus: 16
+CAN1 not on bus: 17
+CAN1 not on bus: 18
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 1
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 3
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 5
+MonitorHeartBeat: 5
+---- Closed the serial port COM5 ----

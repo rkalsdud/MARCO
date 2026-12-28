@@ -67,6 +67,10 @@ void Motor_Backward_Bare(void);
 void Motor_Stop_Bare(void);
 void Motor_SetSpeed_Bare(uint16_t duty);
 
+// Bus-off entries since reset, counted in CANx_SCE_IRQHandler().
+extern volatile uint32_t can1BusOffCount;
+extern volatile uint32_t can2BusOffCount;
+
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
