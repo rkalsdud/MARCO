@@ -124,6 +124,8 @@ void ADC1_Init_Bare(void){
   GPIOC->MODER |=(0x3 << (3*2)); // set [7:6] to 11: analog mode for PC3 (ADC1_IN13)
 
   RCC->APB2ENR|=(1<<8); // ADC1 clk enable
+  // ADCCLK = PCLK2 / 4 = 21 MHz. The reset value (/2 = 42 MHz) exceeds the 36 MHz limit (DS10693 Table 74)
+  ADC123_COMMON->CCR = (ADC123_COMMON->CCR & ~ADC_CCR_ADCPRE) | ADC_CCR_ADCPRE_0;
 
   ADC1->SQR3=13; // 1st conversion in regular sequence is channel 13
 
@@ -568,12 +570,11 @@ void SystemClock_Config(void)
   /** Initializes the RCC Oscillators according to the specified parameters
   * in the RCC_OscInitTypeDef structure.
   */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
-  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
-  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+  RCC_OscInitStruct.HSEState = RCC_HSE_BYPASS; // 8 MHz from the ST-LINK MCO, not a crystal (UM1724 7.9.1)
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
-  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
-  RCC_OscInitStruct.PLL.PLLM = 16;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+  RCC_OscInitStruct.PLL.PLLM = 8; // 8 MHz / 8 = 1 MHz PLL input
   RCC_OscInitStruct.PLL.PLLN = 336;
   RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV4;
   RCC_OscInitStruct.PLL.PLLQ = 2;
