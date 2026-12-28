@@ -67,6 +67,8 @@ void Motor_Backward_Bare(void);
 void Motor_Stop_Bare(void);
 void Motor_SetSpeed_Bare(uint16_t duty);
 
+uint8_t Can_Send(CAN_TypeDef *can, uint32_t id, uint32_t dlc, uint32_t dataLow, uint32_t dataHigh);
+
 // Bus-off entries since reset, counted in CANx_SCE_IRQHandler().
 extern volatile uint32_t can1BusOffCount;
 extern volatile uint32_t can2BusOffCount;
