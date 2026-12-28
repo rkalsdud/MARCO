@@ -1,0 +1,162 @@
+---- Opened the serial port COM5 ----
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 29
+ControlHeartbeat: 30
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 1
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 3
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=0, err=0
+CAN1 tx lost total: 1
+CAN2 tx lost total: 1
+CAN1 tx lost total: 2
+CAN2 tx lost total: 2
+CAN1 tx lost total: 3
+CAN2 tx lost total: 3
+CAN1 tx lost total: 4
+CAN2 tx lost total: 4
+CAN1 tx lost total: 5
+CAN2 tx lost total: 5
+CAN1 tx lost total: 6
+CAN2 tx lost total: 6
+CAN1 tx lost total: 7
+CAN2 tx lost total: 7
+CAN1 tx lost total: 8
+CAN2 tx lost total: 8
+CAN1 tx lost total: 9
+CAN2 tx lost total: 9
+CAN1 tx lost total: 10
+CAN2 tx lost total: 10
+CAN1 tx lost total: 11
+CAN2 tx lost total: 11
+CAN1 tx lost total: 12
+CAN2 tx lost total: 12
+CAN1 tx lost total: 13
+CAN2 tx lost total: 13
+CAN1 tx lost total: 14
+CAN2 tx lost total: 14
+CAN1 tx lost total: 15
+CAN2 tx lost total: 15
+CAN1 tx lost total: 16
+CAN2 tx lost total: 16
+CAN1 tx lost total: 17
+CAN2 tx lost total: 17
+CAN1 tx lost total: 18
+CAN2 tx lost total: 18
+CAN1 tx lost total: 19
+CAN2 tx lost total: 19
+CAN1 tx lost total: 20
+CAN2 tx lost total: 20
+ControlHeartbeat: 5
+MonitorHeartBeat: 5
+MotorStatus: dir=1, duty=0, err=0
+MonitorHeartBeat: 7
+MotorCommand: dir=1 duty=995
+MotorCommand: dir=1 duty=996
+CAN1 tx lost total: 21
+CAN2 tx lost total: 21
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 29
+ControlHeartbeat: 30
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 31
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 33
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 35
+MonitorHeartBeat: 35
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 37
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 39
+ControlHeartbeat: 40
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 41
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=0, err=0
+CAN1 tx lost total: 22
+CAN2 tx lost total: 22
+CAN1 tx lost total: 23
+CAN2 tx lost total: 23
+CAN1 tx lost total: 24
+CAN2 tx lost total: 24
+CAN1 tx lost total: 25
+CAN2 tx lost total: 25
+CAN1 tx lost total: 26
+CAN2 tx lost total: 26
+CAN1 tx lost total: 27
+CAN2 tx lost total: 27
+CAN1 tx lost total: 28
+CAN2 tx lost total: 28
+CAN1 tx lost total: 29
+CAN2 tx lost total: 29
+CAN1 tx lost total: 30
+CAN2 tx lost total: 30
+CAN1 tx lost total: 31
+CAN2 tx lost total: 31
+CAN1 tx lost total: 32
+CAN2 tx lost total: 32
+CAN1 tx lost total: 33
+CAN2 tx lost total: 33
+CAN1 tx lost total: 34
+CAN2 tx lost total: 34
+CAN1 tx lost total: 35
+CAN2 tx lost total: 35
+CAN1 tx lost total: 36
+CAN2 tx lost total: 36
+CAN1 tx lost total: 37
+CAN2 tx lost total: 37
+CAN1 tx lost total: 38
+CAN2 tx lost total: 38
+CAN1 tx lost total: 39
+CAN2 tx lost total: 39
+CAN1 tx lost total: 40
+CAN2 tx lost total: 40
+CAN1 tx lost total: 41
+CAN2 tx lost total: 41
+CAN1 tx lost total: 42
+CAN2 tx lost total: 42
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 43
+MotorStatus: dir=1, duty=0, err=0
+MonitorHeartBeat: 45
+MotorCommand: dir=1 duty=995
+ControlHeartbeat: 45
+CAN1 tx lost total: 43
+CAN2 tx lost total: 43
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 69
+ControlHeartbeat: 70
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 71
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 73
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 75
+MonitorHeartBeat: 75
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 77
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=0, err=0
+---- Closed the serial port COM5 ----

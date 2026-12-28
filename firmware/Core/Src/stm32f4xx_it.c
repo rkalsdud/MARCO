@@ -234,12 +234,8 @@ void CAN1_RX0_IRQHandler(void)
       printf("DiagStatus: TEC=%d, REC=%d, state=%d\r\n", tec, rec, busState);
     }
     
-    if (!IS_BUS_B_ID(rxId) && (CAN2->TSR & (1<<26))){ //버스 B 소속이 아닌 것만 CAN2로 전달 (루프 방지)
-      CAN2->sTxMailBox[0].TIR  = (rxId<<21);  //keep the received ID when forwarding
-      CAN2->sTxMailBox[0].TDTR = dlc;
-      CAN2->sTxMailBox[0].TDLR = data0;
-      CAN2->sTxMailBox[0].TDHR = data1;
-      CAN2->sTxMailBox[0].TIR |= (1<<0);
+    if (!IS_BUS_B_ID(rxId)){ //버스 B 소속이 아닌 것만 CAN2로 전달 (루프 방지)
+      Can_Send(CAN2, rxId, dlc, data0, data1); //keep the received ID when forwarding
     }
     CAN1->RF0R = CAN_RF0R_RFOM0; // plain write: |= would also clear FULL0 and FOVR0
   }
@@ -275,12 +271,8 @@ void CAN2_RX0_IRQHandler(void)
     //control heartbeat 이면 출력
     else if (rxId==ID_CONTROL_HEARTBEAT) printf("ControlHeartbeat: %d\r\n", data0 & 0xFF);
 
-    if (!IS_BUS_A_ID(rxId) && (CAN1->TSR & (1<<26))){
-      CAN1->sTxMailBox[0].TIR  = (rxId<<21); 
-      CAN1->sTxMailBox[0].TDTR = CAN2->sFIFOMailBox[0].RDTR & 0xF;
-      CAN1->sTxMailBox[0].TDLR = data0;
-      CAN1->sTxMailBox[0].TDHR = data1;
-      CAN1->sTxMailBox[0].TIR |= (1<<0);
+    if (!IS_BUS_A_ID(rxId)){
+      Can_Send(CAN1, rxId, CAN2->sFIFOMailBox[0].RDTR & 0xF, data0, data1);
     }
     CAN2->RF0R = CAN_RF0R_RFOM0; // plain write: |= would also clear FULL0 and FOVR0
   }

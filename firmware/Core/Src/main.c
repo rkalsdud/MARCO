@@ -322,6 +322,7 @@ uint8_t CAN1_Init_Bare(void) {
 
     CAN1->MCR &= ~(1 << 4); //NART=0: AutoRetransmission enable
     CAN1->MCR |= CAN_MCR_ABOM; // leave bus-off by hardware after 128 x 11 recessive bits
+    CAN1->MCR |= CAN_MCR_TXFP; // send in request order, so an old MotorCommand never follows a newer one
 
     CAN1->FMR |= (1 << 0); //FINIT=1: filter init mode
     CAN1->FA1R &= ~(1 << 0); // deactivate filter 0
@@ -369,6 +370,7 @@ uint8_t CAN2_Init_Bare(void) {
 
     CAN2->MCR &= ~(1 << 4); //NART=0: AutoRetransmission enable
     CAN2->MCR |= CAN_MCR_ABOM; // leave bus-off by hardware after 128 x 11 recessive bits
+    CAN2->MCR |= CAN_MCR_TXFP; // send in request order, so an old MotorCommand never follows a newer one
 
     CAN1->FMR |= (1 << 0); //FINIT=1: filter init mode
     CAN1->FMR &= ~(0x3F << 8); // clear CANSB (CAN start bank)
@@ -393,8 +395,42 @@ uint8_t CAN2_Init_Bare(void) {
     return onBus ? CAN_INIT_OK : CAN_INIT_NOT_ON_BUS;
 }
 
-// Prints the bus-off counts when they changed since the last call.
-void Can_ReportBusOff(void) {
+static volatile uint32_t can1TxLostCount = 0;
+static volatile uint32_t can2TxLostCount = 0;
+
+// Queues one standard-ID data frame in an empty TX mailbox. Returns 1 when queued, 0 when all three are full
+// (the frame is dropped and counted). Safe from the main loop and from ISRs.
+uint8_t Can_Send(CAN_TypeDef *can, uint32_t id, uint32_t dlc, uint32_t dataLow, uint32_t dataHigh) {
+    uint8_t queued = 0;
+    uint32_t primask = __get_PRIMASK();
+    __disable_irq(); // an ISR must not pick the same mailbox between the check and TXRQ
+
+    uint32_t tsr = can->TSR;
+    if (tsr & CAN_TSR_TME) { // CODE is the next empty mailbox only while one of TME[2:0] is set
+        CAN_TxMailBox_TypeDef *mailbox = &can->sTxMailBox[(tsr & CAN_TSR_CODE) >> CAN_TSR_CODE_Pos];
+        mailbox->TIR = id << CAN_TI0R_STID_Pos;
+        mailbox->TDTR = dlc;
+        mailbox->TDLR = dataLow;
+        mailbox->TDHR = dataHigh;
+        mailbox->TIR |= CAN_TI0R_TXRQ;
+        queued = 1;
+    }
+    else if (can == CAN1) can1TxLostCount++;
+    else can2TxLostCount++;
+
+    __set_PRIMASK(primask);
+    return queued;
+}
+
+// Prints the bus-off and lost-frame counts when they changed since the last call.
+void Can_ReportErrors(void) {
+    static uint32_t lastLost1 = 0, lastLost2 = 0;
+    uint32_t lost1 = can1TxLostCount, lost2 = can2TxLostCount;
+    if (lost1 != lastLost1) printf("CAN1 tx lost total: %lu\r\n", lost1);
+    if (lost2 != lastLost2) printf("CAN2 tx lost total: %lu\r\n", lost2);
+    lastLost1 = lost1;
+    lastLost2 = lost2;
+
     static uint32_t last1 = 0, last2 = 0;
     uint32_t now1 = can1BusOffCount, now2 = can2BusOffCount;
     if (now1 != last1) printf("CAN1 bus-off total: %lu\r\n", now1);
@@ -557,51 +593,35 @@ int main(void)
     counter++;
     if (CAN1->MSR & CAN_MSR_INAK) printf("CAN1 not on bus: %d\r\n", counter);
     if (CAN2->MSR & CAN_MSR_INAK) printf("CAN2 not on bus: %d\r\n", counter);
-    Can_ReportBusOff();
+    Can_ReportErrors();
     //제어 버스 송신
-    if (CAN1->TSR & (1<<26)){//tx mailbox 0 empty
-      if (counter%5 !=0){
-        uint8_t direction=DIR_FORWARD; // fixed to forward until the real direction is wired in (Phase 3.7)
-        uint16_t adcValue;
-        if (ADC_Read_Bare(&adcValue)){
-          uint16_t targetDuty=ADC_ToDuty(adcValue);
-
-          CAN1->sTxMailBox[0].TIR=(ID_MOTOR_COMMAND<<21);
-          CAN1->sTxMailBox[0].TDTR=3; //DLC=3
-          CAN1->sTxMailBox[0].TDLR=direction|((uint32_t)targetDuty<<8);
-          CAN1->sTxMailBox[0].TIR|=(1<<0); //transmission
-        }
-        else{
-          printf("ADC timeout, no MotorCommand: %d\r\n", counter);
-        }
+    if (counter%5 !=0){
+      uint8_t direction=DIR_FORWARD; // fixed to forward until the real direction is wired in (Phase 3.7)
+      uint16_t adcValue;
+      if (ADC_Read_Bare(&adcValue)){
+        uint16_t targetDuty=ADC_ToDuty(adcValue);
+        Can_Send(CAN1, ID_MOTOR_COMMAND, 3, direction|((uint32_t)targetDuty<<8), 0);
       }
       else{
-        CAN1->sTxMailBox[0].TIR=(ID_CONTROL_HEARTBEAT<<21);
-        CAN1->sTxMailBox[0].TDTR=1; //DLC=1
-        CAN1->sTxMailBox[0].TDLR=(uint8_t)counter;
-        CAN1->sTxMailBox[0].TIR|=(1<<0);
+        printf("ADC timeout, no MotorCommand: %d\r\n", counter);
       }
+    }
+    else{
+      Can_Send(CAN1, ID_CONTROL_HEARTBEAT, 1, (uint8_t)counter, 0);
     }
 
     //모니터링 버스 송신
-    if (CAN2->TSR & (1<<26)){
-     if (counter % 2 == 0) {
-        // MotorStatus 송신
-        uint16_t nowCount = Encoder_GetPulseCount();
-        uint16_t currentSpeed = (uint16_t)(nowCount - lastEncoderCount);
-        lastEncoderCount = nowCount;
-        CAN2->sTxMailBox[0].TIR  = (ID_MOTOR_STATUS << 21);
-        CAN2->sTxMailBox[0].TDTR = 4;
-        CAN2->sTxMailBox[0].TDLR = DIR_FORWARD | ((uint32_t)currentSpeed << 8);
-        CAN2->sTxMailBox[0].TIR |= (1<<0);
-     } 
-     else { 
-        CAN2->sTxMailBox[0].TIR  = (ID_MONITOR_HEARTBEAT<<21); 
-        CAN2->sTxMailBox[0].TDTR = 1;
-        CAN2->sTxMailBox[0].TDLR = (uint8_t)counter;
-        CAN2->sTxMailBox[0].TIR |= (1<<0);
-     }
-}
+    if (counter % 2 == 0) {
+      // MotorStatus 송신
+      uint16_t nowCount = Encoder_GetPulseCount();
+      uint16_t currentSpeed = (uint16_t)(nowCount - lastEncoderCount);
+      if (Can_Send(CAN2, ID_MOTOR_STATUS, 4, DIR_FORWARD | ((uint32_t)currentSpeed << 8), 0)){
+        lastEncoderCount = nowCount; // keep the pulses for the next frame when this one is dropped
+      }
+    }
+    else {
+      Can_Send(CAN2, ID_MONITOR_HEARTBEAT, 1, (uint8_t)counter, 0);
+    }
 #endif
 
     HAL_Delay(1000);
