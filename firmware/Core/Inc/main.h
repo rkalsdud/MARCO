@@ -66,6 +66,8 @@ void Motor_Forward_Bare(void);
 void Motor_Backward_Bare(void);
 void Motor_Stop_Bare(void);
 void Motor_SetSpeed_Bare(uint16_t duty);
+uint16_t Encoder_GetPulseCount(void);
+uint32_t DWT_GetCycles(void);
 
 uint8_t Can_Send(CAN_TypeDef *can, uint32_t id, uint32_t dlc, uint32_t dataLow, uint32_t dataHigh);
 
@@ -122,7 +124,7 @@ extern volatile uint32_t can2BusOffCount;
 #define DIR_REVERSE  2
 
 // Top of the speed target range, in encoder pulses per second.
-// Measured open loop without load at 6 V: 320 at duty 803, 410-415 at duty 998 (2026-12-27).
+// Measured open loop without load, 6 V adapter (motor voltage not measured): 320 at duty 803, 410-415 at duty 998 (2026-12-27).
 #define MAX_TARGET_PULSES 320
 
 /* USER CODE END Private defines */

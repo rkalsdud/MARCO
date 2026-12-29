@@ -15,6 +15,14 @@ env:
   TOOLCHAIN_URL: https://developer.arm.com/-/media/Files/downloads/gnu/14.3.rel1/binrel
 
 jobs:
+  host-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: PC tests of the speed controller
+        run: firmware/tests/run.sh
+
   firmware:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
