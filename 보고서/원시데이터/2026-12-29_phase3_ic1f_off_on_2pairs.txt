@@ -1,0 +1,526 @@
+---- Opened the serial port COM5 ----
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 1
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 3
+MotorCommand: dir=1 duty=1
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 5
+MonitorHeartBeat: 5
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 7
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 9
+ControlHeartbeat: 10
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 11
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 13
+MotorCommand: dir=1 duty=1
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 15
+MonitorHeartBeat: 15
+MotorCommand: dir=1 duty=1
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 17
+MotorCommand: dir=1 duty=1
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 19
+ControlHeartbeat: 20
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 21
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 23
+MotorCommand: dir=1 duty=746
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 25
+MonitorHeartBeat: 25
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=560, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 27
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=824, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 29
+ControlHeartbeat: 30
+MotorStatus: dir=1, duty=832, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 31
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=832, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 33
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=834, err=0
+ControlHeartbeat: 35
+MonitorHeartBeat: 35
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=835, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 37
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=835, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 39
+ControlHeartbeat: 40
+MotorStatus: dir=1, duty=838, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 41
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=835, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 43
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=835, err=0
+ControlHeartbeat: 45
+MonitorHeartBeat: 45
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=835, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 47
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=838, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 49
+ControlHeartbeat: 50
+MotorStatus: dir=1, duty=835, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 51
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=838, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 53
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=838, err=0
+ControlHeartbeat: 55
+MonitorHeartBeat: 55
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=839, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 57
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=839, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 59
+Gateway 60: CAN1 rx=59 fwd=0, CAN2 rx=59 fwd=0
+ControlHeartbeat: 60
+MotorStatus: dir=1, duty=839, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 61
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=837, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 63
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=839, err=0
+ControlHeartbeat: 65
+MonitorHeartBeat: 65
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=842, err=0
+MotorCommand: dir=1 duty=995
+MonitorHeartBeat: 67
+MotorCommand: dir=1 duty=4
+MotorStatus: dir=1, duty=840, err=0
+MotorCommand: dir=1 duty=0
+MonitorHeartBeat: 69
+ControlHeartbeat: 70
+MotorStatus: dir=1, duty=14, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 71
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=3
+MonitorHeartBeat: 73
+MotorCommand: dir=1 duty=1
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 75
+MonitorHeartBeat: 75
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 77
+MotorCommand: dir=1 duty=0
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 79
+ControlHeartbeat: 80
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 81
+MotorCommand: dir=1 duty=1
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 83
+MotorCommand: dir=1 duty=1
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 85
+MonitorHeartBeat: 85
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 87
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=811, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 89
+ControlHeartbeat: 90
+MotorStatus: dir=1, duty=838, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 91
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=836, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 93
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=838, err=0
+ControlHeartbeat: 95
+MonitorHeartBeat: 95
+MotorCommand: dir=1 duty=996
+MotorStatus: dir=1, duty=838, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 97
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=837, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 99
+ControlHeartbeat: 100
+MotorStatus: dir=1, duty=839, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 101
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=839, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 103
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=839, err=0
+ControlHeartbeat: 105
+MonitorHeartBeat: 105
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=839, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 107
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=838, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 109
+ControlHeartbeat: 110
+MotorStatus: dir=1, duty=839, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 111
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=842, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 113
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=840, err=0
+ControlHeartbeat: 115
+MonitorHeartBeat: 115
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=840, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 117
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=841, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 119
+Gateway 120: CAN1 rx=119 fwd=0, CAN2 rx=119 fwd=0
+ControlHeartbeat: 120
+MotorStatus: dir=1, duty=843, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 121
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=841, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 123
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=843, err=0
+ControlHeartbeat: 125
+MonitorHeartBeat: 125
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=841, err=0
+MotorCommand: dir=1 duty=4
+MonitorHeartBeat: 127
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=437, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 129
+ControlHeartbeat: 130
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 131
+MotorCommand: dir=1 duty=1
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 133
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 135
+MonitorHeartBeat: 135
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 137
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=3
+MonitorHeartBeat: 139
+ControlHeartbeat: 140
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 141
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 143
+MotorCommand: dir=1 duty=1
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 145
+MonitorHeartBeat: 145
+MotorCommand: dir=1 duty=996
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 147
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=809, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 149
+ControlHeartbeat: 150
+MotorStatus: dir=1, duty=862, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 151
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=892, err=0
+MotorCommand: dir=1 duty=999
+MonitorHeartBeat: 153
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=923, err=0
+ControlHeartbeat: 155
+MonitorHeartBeat: 155
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=841, err=0
+MotorCommand: dir=1 duty=996
+MonitorHeartBeat: 157
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=839, err=0
+MotorCommand: dir=1 duty=996
+MonitorHeartBeat: 159
+ControlHeartbeat: 160
+MotorStatus: dir=1, duty=841, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 161
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=860, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 163
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=886, err=0
+ControlHeartbeat: 165
+MonitorHeartBeat: 165
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=880, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 167
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=1062, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 169
+ControlHeartbeat: 170
+MotorStatus: dir=1, duty=1120, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 171
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=851, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 173
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=903, err=0
+ControlHeartbeat: 175
+MonitorHeartBeat: 175
+MotorCommand: dir=1 duty=997
+MotorStatus: dir=1, duty=865, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 177
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=885, err=0
+MotorCommand: dir=1 duty=998
+MonitorHeartBeat: 179
+Gateway 180: CAN1 rx=179 fwd=0, CAN2 rx=179 fwd=0
+ControlHeartbeat: 180
+MotorStatus: dir=1, duty=900, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 181
+MotorCommand: dir=1 duty=999
+MotorStatus: dir=1, duty=879, err=0
+MotorCommand: dir=1 duty=997
+MonitorHeartBeat: 183
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=874, err=0
+ControlHeartbeat: 185
+MonitorHeartBeat: 185
+MotorCommand: dir=1 duty=998
+MotorStatus: dir=1, duty=933, err=0
+MotorCommand: dir=1 duty=886
+MonitorHeartBeat: 187
+MotorCommand: dir=1 duty=3
+MotorStatus: dir=1, duty=845, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 189
+ControlHeartbeat: 190
+MotorStatus: dir=1, duty=14, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 191
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 193
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 195
+MonitorHeartBeat: 195
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=3
+MonitorHeartBeat: 197
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 199
+ControlHeartbeat: 200
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 201
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=5
+MonitorHeartBeat: 203
+MotorCommand: dir=1 duty=2
+MotorStatus: dir=1, duty=0, err=0
+ControlHeartbeat: 205
+MonitorHeartBeat: 205
+MotorCommand: dir=1 duty=960
+MotorStatus: dir=1, duty=0, err=0
+MotorCommand: dir=1 duty=958
+MonitorHeartBeat: 207
+MotorCommand: dir=1 duty=960
+MotorStatus: dir=1, duty=776, err=0
+MotorCommand: dir=1 duty=961
+MonitorHeartBeat: 209
+ControlHeartbeat: 210
+MotorStatus: dir=1, duty=808, err=0
+MotorCommand: dir=1 duty=961
+MonitorHeartBeat: 211
+MotorCommand: dir=1 duty=959
+MotorStatus: dir=1, duty=808, err=0
+MotorCommand: dir=1 duty=958
+MonitorHeartBeat: 213
+MotorCommand: dir=1 duty=960
+MotorStatus: dir=1, duty=806, err=0
+ControlHeartbeat: 215
+MonitorHeartBeat: 215
+MotorCommand: dir=1 duty=960
+MotorStatus: dir=1, duty=808, err=0
+MotorCommand: dir=1 duty=961
+MonitorHeartBeat: 217
+MotorCommand: dir=1 duty=959
+MotorStatus: dir=1, duty=810, err=0
+MotorCommand: dir=1 duty=959
+MonitorHeartBeat: 219
+ControlHeartbeat: 220
+MotorStatus: dir=1, duty=808, err=0
+MotorCommand: dir=1 duty=959
+MonitorHeartBeat: 221
+MotorCommand: dir=1 duty=958
+MotorStatus: dir=1, duty=808, err=0
+MotorCommand: dir=1 duty=960
+MonitorHeartBeat: 223
+MotorCommand: dir=1 duty=959
+MotorStatus: dir=1, duty=810, err=0
+ControlHeartbeat: 225
+MonitorHeartBeat: 225
+MotorCommand: dir=1 duty=959
+MotorStatus: dir=1, duty=810, err=0
+MotorCommand: dir=1 duty=958
+MonitorHeartBeat: 227
+MotorCommand: dir=1 duty=958
+MotorStatus: dir=1, duty=809, err=0
+MotorCommand: dir=1 duty=960
+MonitorHeartBeat: 229
+ControlHeartbeat: 230
+MotorStatus: dir=1, duty=810, err=0
+MotorCommand: dir=1 duty=959
+MonitorHeartBeat: 231
+MotorCommand: dir=1 duty=958
+MotorStatus: dir=1, duty=810, err=0
+MotorCommand: dir=1 duty=960
+MonitorHeartBeat: 233
+MotorCommand: dir=1 duty=958
+MotorStatus: dir=1, duty=810, err=0
+ControlHeartbeat: 235
+MonitorHeartBeat: 235
+MotorCommand: dir=1 duty=960
+MotorStatus: dir=1, duty=808, err=0
+MotorCommand: dir=1 duty=960
+MonitorHeartBeat: 237
+MotorCommand: dir=1 duty=948
+MotorStatus: dir=1, duty=810, err=0
+MotorCommand: dir=1 duty=959
+MonitorHeartBeat: 239
+Gateway 240: CAN1 rx=239 fwd=0, CAN2 rx=239 fwd=0
+ControlHeartbeat: 240
+MotorStatus: dir=1, duty=807, err=0
+MotorCommand: dir=1 duty=959
+MonitorHeartBeat: 241
+MotorCommand: dir=1 duty=958
+MotorStatus: dir=1, duty=808, err=0
+MotorCommand: dir=1 duty=960
+MonitorHeartBeat: 243
+MotorCommand: dir=1 duty=958
+MotorStatus: dir=1, duty=809, err=0
+ControlHeartbeat: 245
+MonitorHeartBeat: 245
+MotorCommand: dir=1 duty=960
+MotorStatus: dir=1, duty=808, err=0
+MotorCommand: dir=1 duty=958
+MonitorHeartBeat: 247
+MotorCommand: dir=1 duty=960
+MotorStatus: dir=1, duty=806, err=0
+MotorCommand: dir=1 duty=948
+MonitorHeartBeat: 249
+ControlHeartbeat: 250
+MotorStatus: dir=1, duty=799, err=0
+MotorCommand: dir=1 duty=958
+MonitorHeartBeat: 251
+MotorCommand: dir=1 duty=960
+MotorStatus: dir=1, duty=798, err=0
+MotorCommand: dir=1 duty=962
+MonitorHeartBeat: 253
+MotorCommand: dir=1 duty=394
+MotorStatus: dir=1, duty=808, err=0
+ControlHeartbeat: 255
+MonitorHeartBeat: 255
+MotorCommand: dir=1 duty=7
+MotorStatus: dir=1, duty=277, err=0
+MotorCommand: dir=1 duty=1
+MonitorHeartBeat: 1
+MotorCommand: dir=1 duty=3
+MotorStatus: dir=1, duty=4, err=0
+MotorCommand: dir=1 duty=2
+MonitorHeartBeat: 3
+---- Closed the serial port COM5 ----
