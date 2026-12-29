@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "phase1_test.h"
+#include "adc_scale.h"
 #include "can_messages.h"
 #include "command_sequence.h"
 #include "control_tick.h"
@@ -109,16 +110,6 @@ uint8_t ADC_Read_Bare(uint16_t *value){
   return 1;
 }
 
-uint16_t ADC_ToTargetSpeed(uint16_t adcValue){
-  if (adcValue>4095) adcValue=4095;
-  return (uint16_t)((uint32_t)adcValue*MAX_TARGET_PULSES/4095);
-}
-
-uint16_t ADC_ToDuty(uint16_t adcValue){
-  if (adcValue>4095) adcValue=4095;
-  return (uint16_t)((uint32_t)adcValue*999/4095);
-}
-
 void TIM3_PWM_Init_Bare(void){
   GPIOA->MODER &= ~(0x3 << (6*2)); // clear [13:12]
   GPIOA->MODER |=(0x2<<(6*2)); // set [13:12] to 10: alternate function
@@ -203,14 +194,6 @@ void DWT_Init(void) { //DWT 사이클 카운터 초기화
 
 uint32_t DWT_GetCycles(void) {//DWT 사이클 카운터 측정
     return DWT->CYCCNT;
-}
-
-uint16_t ADC_ToDuty_Quantized(uint16_t adcValue) {// 양자화 기법으로 ADC_ToDuty 함수 최적화
-    if (adcValue > 4095) adcValue = 4095;
-    const uint32_t SCALE_Q16 = 15984;
-    uint16_t duty = (uint16_t)(((uint32_t)adcValue * SCALE_Q16) >> 16);
-    if (duty > 999) duty = 999;  // not reached with the current factor (max result 998); guards a future factor change
-    return duty;
 }
 
 #define FILTER_SIZE 8
