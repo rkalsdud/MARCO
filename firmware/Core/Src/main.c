@@ -21,6 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "phase1_test.h"
 
 /* USER CODE END Includes */
 
@@ -119,7 +120,7 @@ void TIM3_PWM_Init_Bare(void){
   TIM3->PSC=83; // prescaler
   TIM3->ARR=999; // auto reload
 
-  TIM3->CCR1=500; // compare value
+  TIM3->CCR1=0; // compare value: no drive until a duty is set
 
   TIM3->CCMR1 &= ~(0x7<<4); // clear OC1M[6:4]
   TIM3->CCMR1 |= (0x6 <<4); // OC1M=110: PWM mode 1
@@ -166,7 +167,9 @@ void Encoder_ExtClock_Init_Bare(void){
   TIM2->CCMR1 &=~(0x3<<0); 
   TIM2->CCMR1 |= (0x1<<0);
 
-  // Input filter (IC1F) is left at 0; filter on/off is compared in Phase 3.7.
+  // Input filter IC1F = 0xF: a level must hold for 256 clocks (about 3 us at 84 MHz) to count.
+  // Without it some runs counted extra pulses at the same motor sound (2026-12-28, 12-29 logs).
+  TIM2->CCMR1 |= (0xF<<4);
 
   TIM2->ARR=0xFFFF; //최대 카운트
   TIM2->CR1 |= (1<<0); //CEN=1; 카운터 시작
@@ -176,33 +179,6 @@ uint16_t Encoder_GetPulseCount(void){
   return (uint16_t)TIM2->CNT;
 }
 
-float kp = 1.0f;
-float ki=0.1f;
-float kd= 0.0f;
-
-float pid_integral= 0.0f;
-float pid_prevError = 0.0f;
-
-uint16_t PID_Compute(int32_t targetPulses, int32_t measuredPulses, float dt){
-  float error = (float)(targetPulses - measuredPulses);
-
-  pid_integral+=error*dt;
-  if (pid_integral>2000.0f) pid_integral=2000.0f;
-  if (pid_integral<-2000.0f) pid_integral=-2000.0f;
-
-  float derivative = (error - pid_prevError) / dt;
-  pid_prevError = error;
-  
-  float output=kp*error + ki*pid_integral + kd*derivative;
-
-  static float currentDuty=0;
-  currentDuty+=output*dt;
-
-  if (currentDuty>999) currentDuty=999;
-  if (currentDuty<0) currentDuty=0;
-
-  return (uint16_t)currentDuty;
-}
 
 //  <------ phase 1------>
 
@@ -478,13 +454,22 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   TIM3_PWM_Init_Bare();
+#ifndef phase1 // a received MotorCommand would change the duty during the speed tests
   uint8_t can1Init = CAN1_Init_Bare();
   uint8_t can2Init = CAN2_Init_Bare();
   if (can1Init != CAN_INIT_OK) printf("CAN1 init failed: %u\r\n", can1Init);
   if (can2Init != CAN_INIT_OK) printf("CAN2 init failed: %u\r\n", can2Init);
+#endif
   ADC1_Init_Bare();
   DWT_Init();
   Encoder_ExtClock_Init_Bare();
+
+#ifdef phase1
+  // Run one of the three, then stay in the empty loop below. Reset the board to repeat.
+  //Phase1_Measure();
+  Phase1_StepTest();
+  //Phase1_TimingTest();
+#endif
 
 #ifdef phase2 
   htim3.Instance = TIM3; // __HAL_TIM_SET_COMPARE() only needs Instance; TIM3 is set up by TIM3_PWM_Init_Bare()
@@ -571,25 +556,6 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-#ifdef phase1
-     uint16_t adcValue=0; // stays 0 on an ADC timeout, so the target is 0
-     if (!ADC_Read_Bare(&adcValue)) printf("ADC timeout\r\n");
-     int32_t targetPulses=((uint32_t)adcValue*MAX_TARGET_PULSES)/4095; // 0 to MAX_TARGET_PULSES
-
-     Motor_Forward_Bare();
-
-     uint16_t before=Encoder_GetPulseCount();
-     HAL_Delay(200); 
-     uint16_t after=Encoder_GetPulseCount();
-     int32_t measuredPulses = (uint16_t)(after-before);
-     measuredPulses=measuredPulses*5; //200ms -> 1s 
-
-     uint16_t duty=PID_Compute(targetPulses, measuredPulses, 0.2f);
-     Motor_SetSpeed_Bare(duty);
-
-      printf("target=%ld measured=%ld duty=%d\r\n", targetPulses, measuredPulses, duty);
-#endif
-
 #ifdef phase3
     static int counter=0;
     counter++;

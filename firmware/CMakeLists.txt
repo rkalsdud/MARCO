@@ -45,7 +45,13 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
+    Core/Src/speed_pi.c
+    Core/Src/control_tick.c
+    Core/Src/phase1_test.c
 )
+
+# No fused multiply-add here, so the board and the PC replay (tests/replay_step.c) round the same way
+set_source_files_properties(Core/Src/speed_pi.c PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
