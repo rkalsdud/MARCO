@@ -5,6 +5,7 @@
 
 typedef struct {
   uint32_t period;   // control period number, one per 100 ms
+  uint8_t direction; // written to the driver; not measured, the encoder counts one channel only
   uint16_t target;   // pulses per second, 0 when stopped
   int32_t measured;  // pulses per second over the last two periods
   uint16_t duty;

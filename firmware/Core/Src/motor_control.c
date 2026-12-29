@@ -57,6 +57,7 @@ uint8_t MotorControl_Run(MotorReport *report){
   static uint32_t first = 0;
   if (first == 0) first = now;
   report->period = now - first;
+  report->direction = output.direction;
   report->target = output.target;
   report->measured = measured;
   report->duty = output.duty;

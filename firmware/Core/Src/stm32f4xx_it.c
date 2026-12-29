@@ -226,10 +226,8 @@ void CAN1_RX0_IRQHandler(void)
       printf("MonitorHeartBeat: %d\r\n", data0 & 0xFF);
     }
     else if (rxId==ID_MOTOR_STATUS){
-      uint8_t direction = data0 & 0xFF;
-      uint16_t currentDuty = (data0>>8) & 0xFFFF;
-      uint8_t errorFlag = (data0 >> 24) & 0xFF;
-      printf("MotorStatus: dir=%d, duty=%d, err=%d\r\n",direction, currentDuty, errorFlag);
+      printf("MotorStatus: dir=%d speed=%d err=%d\r\n", MotorStatus_Direction(data0), MotorStatus_Speed(data0),
+             MotorStatus_ErrorFlag(data0));
     }
     else if (rxId == ID_POT_VALUE){
       uint16_t rawAdc = data0 & 0xFFFF;

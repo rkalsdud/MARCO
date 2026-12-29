@@ -74,12 +74,14 @@ static void canSequence(int late){
     if (report.period < nextPeriod) continue;
     nextPeriod += 10;
     counter++;
-    if (counter % 5 == 0) continue;
-    uint8_t direction;
-    uint16_t target;
-    if (!CommandSequence_Get(counter - 1, &direction, &target)) break;
-    Actuator_SetTarget(direction, target, 0);
-    simPrintf("MotorCommand: dir=%d speed=%d\r\n", direction, target);
+    if (counter % 5 != 0){
+      uint8_t direction;
+      uint16_t target;
+      if (!CommandSequence_Get(counter - 1, &direction, &target)) break;
+      Actuator_SetTarget(direction, target, 0);
+      simPrintf("MotorCommand: dir=%d speed=%d\r\n", direction, target);
+    }
+    if (counter % 2 == 0) simPrintf("MotorStatus: dir=%d speed=%ld err=0\r\n", report.direction, (long)report.measured);
   }
   Phase1_MaxSpeed("MAX_AFTER");
 }

@@ -57,8 +57,6 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-static uint16_t lastEncoderCount = 0; // TIM2 count at the previous MotorStatus frame
-
 UART_HandleTypeDef huart2;
 
 /* USER CODE END PV */
@@ -629,7 +627,7 @@ int main(void)
       }
       Can_Send(CAN1, ID_MOTOR_COMMAND, MOTOR_COMMAND_DLC, MotorCommand_Pack(direction, targetSpeed), 0);
 #else
-      uint8_t direction=DIR_FORWARD; // fixed to forward until the real direction is wired in (Phase 3.7)
+      uint8_t direction=DIR_FORWARD; // the potentiometer gives a speed only
       uint16_t adcValue;
       if (ADC_Read_Bare(&adcValue)){
         Can_Send(CAN1, ID_MOTOR_COMMAND, MOTOR_COMMAND_DLC, MotorCommand_Pack(direction, ADC_ToTargetSpeed(adcValue)), 0);
@@ -647,12 +645,8 @@ int main(void)
 
     //모니터링 버스 송신
     if (counter % 2 == 0) {
-      // MotorStatus 송신
-      uint16_t nowCount = Encoder_GetPulseCount();
-      uint16_t currentSpeed = (uint16_t)(nowCount - lastEncoderCount);
-      if (Can_Send(CAN2, ID_MOTOR_STATUS, 4, DIR_FORWARD | ((uint32_t)currentSpeed << 8), 0)){
-        lastEncoderCount = nowCount; // keep the pulses for the next frame when this one is dropped
-      }
+      // MotorStatus 송신: values of the control period printed just above. ErrorFlag has no source yet.
+      Can_Send(CAN2, ID_MOTOR_STATUS, MOTOR_STATUS_DLC, MotorStatus_Pack(report.direction, (uint32_t)report.measured, 0), 0);
     }
     else {
       Can_Send(CAN2, ID_MONITOR_HEARTBEAT, 1, (uint8_t)counter, 0);
