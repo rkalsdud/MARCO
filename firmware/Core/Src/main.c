@@ -27,6 +27,7 @@
 #include "command_sequence.h"
 #include "control_tick.h"
 #include "motor_control.h"
+#include "moving_average.h"
 
 /* USER CODE END Includes */
 
@@ -195,20 +196,6 @@ void DWT_Init(void) { //DWT 사이클 카운터 초기화
 uint32_t DWT_GetCycles(void) {//DWT 사이클 카운터 측정
     return DWT->CYCCNT;
 }
-
-#define FILTER_SIZE 8
-uint16_t filterBuf[FILTER_SIZE] = {0};
-uint8_t filterIdx = 0;
-
-uint16_t ADC_MovingAverage(uint16_t newValue){//이동 평균 필터
-    filterBuf[filterIdx] = newValue;
-    filterIdx = (filterIdx + 1) % FILTER_SIZE;
-
-    uint32_t sum = 0;
-    for (int i = 0; i < FILTER_SIZE; i++) sum += filterBuf[i];
-    return (uint16_t)(sum / FILTER_SIZE);
-}
-
 
 #ifdef phase2
 // HAL counterparts, built only for the cycle comparison.
