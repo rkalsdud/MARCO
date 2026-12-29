@@ -25,7 +25,7 @@ uint16_t Pi_Step(PiState *state, const PiConfig *config, int32_t target, int32_t
   return (uint16_t)clampf(proportional + state->integral, 0.0f, config->outMax);
 }
 
-int32_t Pulse_Rate(uint16_t now, uint16_t before, uint32_t windowMs){
+int32_t Pulse_Rate(uint16_t now, uint16_t before, uint32_t windowUs){
   uint16_t pulses = (uint16_t)(now - before);
-  return (int32_t)((uint32_t)pulses * 1000u / windowMs);
+  return (int32_t)((uint64_t)pulses * 1000000u / windowUs);
 }

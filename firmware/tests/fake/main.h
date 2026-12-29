@@ -4,6 +4,7 @@
 #define FAKE_MAIN_H
 #include <stdint.h>
 #include <stdio.h>
+#include "actuator.h"
 
 typedef struct { volatile uint32_t PSC, ARR, EGR, SR, DIER, CR1, CNT; } FakeTimer;
 typedef struct { volatile uint32_t APB1ENR; } FakeRcc;
@@ -23,6 +24,9 @@ extern FakeRcc fakeRcc;
 void fakeIrqMask(int masked);
 #define __disable_irq() fakeIrqMask(1)
 #define __enable_irq() fakeIrqMask(0)
+int fakeIrqMasked(void);
+#define __get_PRIMASK() ((uint32_t)fakeIrqMasked())
+#define __set_PRIMASK(m) fakeIrqMask((int)(m))
 #define __DSB()
 #define __ISB()
 
@@ -31,6 +35,7 @@ uint32_t DWT_GetCycles(void);
 uint16_t Encoder_GetPulseCount(void);
 void Motor_SetSpeed_Bare(uint16_t duty);
 void Motor_Forward_Bare(void);
+void Motor_Backward_Bare(void);
 void Motor_Stop_Bare(void);
 void TIM7_IRQHandler(void);
 int simPrintf(const char *format, ...);

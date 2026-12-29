@@ -22,6 +22,8 @@
 #include "stm32f4xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "can_messages.h"
+#include "motor_control.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -258,23 +260,10 @@ void CAN2_RX0_IRQHandler(void)
     
     //모터 조작 메시지 처리
     if (rxId==ID_MOTOR_COMMAND){
-      uint8_t direction = data0 & 0xFF;
-      uint16_t targetDuty = (data0 >> 8) & 0xFFFF;
-      printf("MotorCommand: dir=%d duty=%d\r\n", direction, targetDuty);
-      switch(direction){
-        case DIR_FORWARD:
-          Motor_Forward_Bare();
-          Motor_SetSpeed_Bare(targetDuty);
-          break;
-        case DIR_REVERSE:
-          Motor_Backward_Bare();
-          Motor_SetSpeed_Bare(targetDuty);
-          break;
-        case DIR_STOP:
-        default:
-          Motor_Stop_Bare();
-          break;
-      }
+      uint8_t direction = MotorCommand_Direction(data0);
+      uint16_t targetSpeed = MotorCommand_TargetSpeed(data0);
+      Actuator_SetTarget(direction, targetSpeed, HAL_GetTick()); // the main loop drives the motor
+      printf("MotorCommand: dir=%d speed=%d\r\n", direction, targetSpeed);
     }
     //control heartbeat 이면 출력
     else if (rxId==ID_CONTROL_HEARTBEAT) printf("ControlHeartbeat: %d\r\n", data0 & 0xFF);

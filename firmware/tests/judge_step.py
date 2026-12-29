@@ -1,11 +1,12 @@
-"""Pass criteria 1 to 7 of task 14 for a Phase1_StepTest() log.
+"""Pass criteria 1 to 7 of task 14 for a Phase1_StepTest() log or a phase3 COMMAND_SEQUENCE log.
+A phase3 log also has a stop, a restart at 320 and a stop at the end.
 Usage: python3 judge_step.py STEP_LOG MEASURE_LOG"""
-import re, sys
+import itertools, re, sys
 
 text = open(sys.argv[1], encoding='utf-8', errors='replace').read()
 rows = [tuple(map(int, m)) for m in re.findall(r'^(\d+),(-?\d+),(-?\d+),(\d+),(\d+),(-?\d+),(\d+)\s*$', text, re.M)]
 maximum = {k: int(v) / 2 for k, v in re.findall(r'(MAX_BEFORE|MAX_AFTER),999,(\d+)', text)}
-if len(rows) != 1200 or len(maximum) != 2:
+if len(rows) < 1200 or len(maximum) != 2:
     sys.exit(f'incomplete log: {len(rows)} lines, {maximum}')
 
 points = {}
@@ -24,11 +25,15 @@ def check(ok, text):
     return '' if ok else ' FAIL'
 
 print('round  target      over  within 15  mean error  mean duty (open loop)')
+sections = [list(g) for _, g in itertools.groupby(rows, key=lambda x: x[1])]
+plan = [0, 100, 0, 320, 100] * 3
+if [s[0][1] for s in sections] not in (plan, plan + [0, 320, 0]):
+    sys.exit(f'unexpected targets: {[(s[0][1], len(s)) for s in sections]}')
 i, previous = 0, 0
 for r in range(1, 4):
-    for target, n in ((0, 50), (100, 100), (0, 50), (320, 100), (100, 100)):
-        s = rows[i:i + n]; i += n
-        assert all(x[1] == target for x in s)
+    for target in plan[:5]:
+        s = sections[i]; i += 1
+        check(len(s) >= (49 if target == 0 else 99), f'round {r} target {target} only {len(s)} periods')
         name = f'round {r} {previous}->{target}'
         if target == 0:
             moving = max((k + 1 for k, x in enumerate(s) if x[2]), default=0) / 10
@@ -46,6 +51,13 @@ for r in range(1, 4):
                   + check(abs(duty / expected - 1) <= 0.10, name + ' duty'))
         previous = target
 
+if len(sections) > 15:
+    stop, restart, end = sections[15:]
+    moving = max((k + 1 for k, x in enumerate(stop) if x[2]), default=0) / 10
+    print(f'stop    stopped after {moving:.1f} s, largest duty {max(x[3] for x in stop)}' + check(moving <= 2 and not any(x[3] for x in stop), 'stop'))
+    first = [sections[k][0][3] for k in (3, 8, 13)]
+    print(f'restart first duty {restart[0][3]}, first duty of the 0 -> 320 steps {first}' + check(abs(restart[0][3] - max(first)) <= 5, 'restart'))
+    check(not any(x[3] for x in end), 'final stop')
 save, pwm, missed = max(x[4] for x in rows), max(x[5] for x in rows), rows[-1][6]
 print(f'missed {missed}, save delay max {save} us, save to PWM max {pwm} us' + check(missed == 0 and save <= 1000 and 0 <= min(x[5] for x in rows) and pwm <= 10000, 'timing'))
 a, b = maximum['MAX_BEFORE'], maximum['MAX_AFTER']

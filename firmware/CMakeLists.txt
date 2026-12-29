@@ -48,6 +48,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/speed_pi.c
     Core/Src/control_tick.c
     Core/Src/phase1_test.c
+    Core/Src/actuator.c
+    Core/Src/motor_control.c
+    Core/Src/command_sequence.c
 )
 
 # No fused multiply-add here, so the board and the PC replay (tests/replay_step.c) round the same way

@@ -22,6 +22,10 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "phase1_test.h"
+#include "can_messages.h"
+#include "command_sequence.h"
+#include "control_tick.h"
+#include "motor_control.h"
 
 /* USER CODE END Includes */
 
@@ -33,11 +37,15 @@
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 
-#define GATEWAY_REPORT_PERIOD 60 // main loop passes, about one minute
+#define GATEWAY_REPORT_PERIOD 60 // seconds
+#define PERIODS_PER_SECOND (1000 / CONTROL_PERIOD_MS)
 
 //#define phase1
 //#define phase2
 #define phase3
+
+// phase3 only: send the fixed test sequence instead of the potentiometer value.
+//#define COMMAND_SEQUENCE
 
 /* USER CODE END PD */
 
@@ -101,6 +109,11 @@ uint8_t ADC_Read_Bare(uint16_t *value){
   }
   *value = (uint16_t)(ADC1->DR & 0xFFF); // read 12-bit value
   return 1;
+}
+
+uint16_t ADC_ToTargetSpeed(uint16_t adcValue){
+  if (adcValue>4095) adcValue=4095;
+  return (uint16_t)((uint32_t)adcValue*MAX_TARGET_PULSES/4095);
 }
 
 uint16_t ADC_ToDuty(uint16_t adcValue){
@@ -400,6 +413,23 @@ uint8_t Can_Send(CAN_TypeDef *can, uint32_t id, uint32_t dlc, uint32_t dataLow, 
     return queued;
 }
 
+#ifdef phase3
+// Holds back the CAN receive interrupts, which also print, while the main loop prints. Without this
+// HAL_UART_Transmit() returns HAL_BUSY to one of them and characters are lost. The receive FIFO
+// keeps three frames meanwhile. TIM7 stays enabled.
+static void Log_Begin(void) {
+    NVIC_DisableIRQ(CAN1_RX0_IRQn);
+    NVIC_DisableIRQ(CAN2_RX0_IRQn);
+    __DSB();
+    __ISB();
+}
+
+static void Log_End(void) {
+    NVIC_EnableIRQ(CAN1_RX0_IRQn);
+    NVIC_EnableIRQ(CAN2_RX0_IRQn);
+}
+#endif
+
 // Prints the bus-off and lost-frame counts when they changed since the last call.
 void Can_ReportErrors(void) {
     static uint32_t lastLost1 = 0, lastLost2 = 0;
@@ -547,6 +577,14 @@ int main(void)
 
 #endif
 
+#ifdef phase3
+#ifdef COMMAND_SEQUENCE
+  Phase1_MaxSpeed("MAX_BEFORE");
+#endif
+  MotorControl_PrintHeader();
+  ControlTick_Start();
+#endif
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -557,25 +595,51 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 #ifdef phase3
+    MotorReport report;
+    if (!MotorControl_Run(&report)) continue;
+    Log_Begin();
+    MotorControl_Print(&report);
+    Log_End();
+
+    // Everything below runs once a second, counted in control periods. HAL_GetTick() can fall
+    // behind, because the receive interrupts print and hold back SysTick.
+    static uint32_t nextPeriod=0;
+    if (report.period < nextPeriod) continue;
+    nextPeriod += PERIODS_PER_SECOND;
+
     static int counter=0;
     counter++;
+    Log_Begin();
     if (CAN1->MSR & CAN_MSR_INAK) printf("CAN1 not on bus: %d\r\n", counter);
     if (CAN2->MSR & CAN_MSR_INAK) printf("CAN2 not on bus: %d\r\n", counter);
     Can_ReportErrors();
     if (counter % GATEWAY_REPORT_PERIOD == 0)
       printf("Gateway %d: CAN1 rx=%lu fwd=%lu, CAN2 rx=%lu fwd=%lu\r\n", counter,
              can1RxCount, can1To2FwdCount, can2RxCount, can2To1FwdCount);
+    Log_End();
     //제어 버스 송신
     if (counter%5 !=0){
+#ifdef COMMAND_SEQUENCE
+      uint8_t direction;
+      uint16_t targetSpeed;
+      if (!CommandSequence_Get(counter - 1, &direction, &targetSpeed)){
+        Phase1_MaxSpeed("MAX_AFTER");
+        printf("SEQUENCE END\r\n");
+        while (1) {}
+      }
+      Can_Send(CAN1, ID_MOTOR_COMMAND, MOTOR_COMMAND_DLC, MotorCommand_Pack(direction, targetSpeed), 0);
+#else
       uint8_t direction=DIR_FORWARD; // fixed to forward until the real direction is wired in (Phase 3.7)
       uint16_t adcValue;
       if (ADC_Read_Bare(&adcValue)){
-        uint16_t targetDuty=ADC_ToDuty(adcValue);
-        Can_Send(CAN1, ID_MOTOR_COMMAND, 3, direction|((uint32_t)targetDuty<<8), 0);
+        Can_Send(CAN1, ID_MOTOR_COMMAND, MOTOR_COMMAND_DLC, MotorCommand_Pack(direction, ADC_ToTargetSpeed(adcValue)), 0);
       }
       else{
+        Log_Begin();
         printf("ADC timeout, no MotorCommand: %d\r\n", counter);
+        Log_End();
       }
+#endif
     }
     else{
       Can_Send(CAN1, ID_CONTROL_HEARTBEAT, 1, (uint8_t)counter, 0);
@@ -593,9 +657,9 @@ int main(void)
     else {
       Can_Send(CAN2, ID_MONITOR_HEARTBEAT, 1, (uint8_t)counter, 0);
     }
-#endif
-
+#else
     HAL_Delay(1000);
+#endif
   }
   /* USER CODE END 3 */
 }

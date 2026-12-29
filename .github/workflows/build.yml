@@ -20,7 +20,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: PC tests of the speed controller
+      - name: Install cantools
+        run: python3 -m pip install --break-system-packages cantools==46.0.0
+      - name: PC tests of the speed controller and the CAN payload
         run: firmware/tests/run.sh
 
   firmware:

@@ -20,7 +20,7 @@ typedef struct {
 // One control period. Returns the duty (0 to outMax, fraction dropped).
 uint16_t Pi_Step(PiState *state, const PiConfig *config, int32_t target, int32_t measured, float ts);
 
-// Pulses per second from two 16-bit counts taken windowMs apart. Survives one counter wrap.
-int32_t Pulse_Rate(uint16_t now, uint16_t before, uint32_t windowMs);
+// Pulses per second from two 16-bit counts taken windowUs (not 0) apart. Survives one counter wrap.
+int32_t Pulse_Rate(uint16_t now, uint16_t before, uint32_t windowUs);
 
 #endif
