@@ -33,7 +33,7 @@ int main(void){
       failures++;
     }
   }
-  int32_t rate = Pulse_Rate(10, 65530, 200); // 16 pulses across the counter wrap in 200 ms
+  int32_t rate = Pulse_Rate(10, 65530, 200000); // 16 pulses across the counter wrap in 200 ms
   if (rate != 80){ printf("FAIL counter wrap: %ld (expected 80)\n", (long)rate); failures++; }
   printf("single step: %u checks, %d failed\n", (unsigned)(sizeof cases / sizeof cases[0]) + 1, failures);
   return failures != 0;

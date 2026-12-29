@@ -1,4 +1,4 @@
-// Feeds target and measured from a Phase1_StepTest() log into Pi_Step and compares the duty of
+// Feeds target and measured from a Phase1_StepTest() or phase3 log into Pi_Step and compares the duty of
 // every line with the board (pass criterion 8). Usage: replay_step LOG
 #include <stdio.h>
 #include <string.h>
@@ -28,5 +28,5 @@ int main(int argc, char **argv){
     }
   }
   printf("%u lines, %u different, %u gaps in the period number\n", lines, different, gaps);
-  return !(lines == 1200 && different == 0 && gaps == 0);
+  return !(lines >= 1200 && different == 0 && gaps == 0);
 }

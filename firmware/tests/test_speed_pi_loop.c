@@ -40,7 +40,7 @@ static int runCase(double scale, double tauUp, double tauDown, double lambda){
     double sum = 0;
     for (int n = 0; n < steps; n++){
       count[0] = count[1]; count[1] = count[2]; count[2] = (uint16_t)(uint32_t)position;
-      int32_t measured = Pulse_Rate(count[2], count[0], 200);
+      int32_t measured = Pulse_Rate(count[2], count[0], 200000);
       uint16_t duty = Pi_Step(&state, &config, target, measured, (float)TS);
       int beyond = (target >= previousTarget) ? measured - target : target - measured;
       if (beyond > over) over = beyond;

@@ -118,14 +118,8 @@ extern volatile uint32_t can2BusOffCount;
 #define ID_ENCODER_COUNT 0x203
 #define ID_DIAG_STATUS 0x210
 #define ID_MONITOR_HEARTBEAT 0x2FF
-//방향
-#define DIR_STOP     0
-#define DIR_FORWARD  1
-#define DIR_REVERSE  2
-
-// Top of the speed target range, in encoder pulses per second.
-// Measured open loop without load, 6 V adapter (motor voltage not measured): 320 at duty 803, 410-415 at duty 998 (2026-12-27).
-#define MAX_TARGET_PULSES 320
+//방향(DIR_*)과 목표 상한은 actuator.h
+#include "actuator.h"
 
 /* USER CODE END Private defines */
 
